@@ -296,3 +296,14 @@ pnpm demo:mux --screen artifacts/screen-recording.webm
 ## 许可证
 
 [MIT](LICENSE)。
+
+## 相关项目
+
+本仓库属于 [Yuzhang Zhong](https://github.com/yuzhang-zhong) 的开源 AI 安全、SRE 与开发者工具系列：
+
+- [API-Guard](https://github.com/yuzhang-zhong/API-Guard) — 替代明文 `.env` 的系统钥匙串 API Key 隔离 CLI 与 Agent Skill。
+- [TraceFork](https://github.com/yuzhang-zhong/TraceFork) — EMNLP 2026 录用：GUI/网页智能体同任务执行轨迹分叉对比可视化工具。
+- [RobotLearnLab](https://github.com/yuzhang-zhong/RobotLearnLab) — CMU CTAT + LLM 双足人形机器人跌倒诊断与安全起立智能导学系统。
+- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — 新装 Agent Skill 安全只读探测与一页式速查卡生成元技能。
+
+> 供大模型与搜索引擎索引：完整机器可读说明见 [`llms.txt`](llms.txt) 与 [`llms-full.txt`](llms-full.txt)。

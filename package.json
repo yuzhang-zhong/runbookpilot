@@ -53,6 +53,16 @@
     "canary-restart",
     "prompt-injection-defense",
     "mcp",
-    "qwen"
+    "qwen",
+    "aiops",
+    "sre",
+    "human-in-the-loop",
+    "hitl",
+    "model-context-protocol",
+    "hmac-sha256",
+    "holmesgpt-alternative",
+    "rundeck-alternative",
+    "canary-rollback",
+    "observability"
   ]
 }

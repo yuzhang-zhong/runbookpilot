@@ -279,3 +279,14 @@ RunbookPilot 是一套**带安全闸门与人工审批边界的 AI SRE 运维故
 ## License
 
 [MIT](LICENSE).
+
+## Related Projects
+
+Part of the open-source AI agent safety, SRE & developer tools portfolio by [Yuzhang Zhong](https://github.com/yuzhang-zhong):
+
+- [API-Guard](https://github.com/yuzhang-zhong/API-Guard) — Zero-dependency OS keychain API key vault CLI & Agent Skill to keep `.env` secrets away from coding agents.
+- [TraceFork](https://github.com/yuzhang-zhong/TraceFork) — EMNLP 2026 System Demo: Interactive branching-tree inspector for comparing same-task GUI & web agent trajectories.
+- [RobotLearnLab](https://github.com/yuzhang-zhong/RobotLearnLab) — CMU LearnLab CTAT + LLM intelligent tutoring system for humanoid robot fall diagnosis & recovery.
+- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — Post-install read-only Agent Skill probe & one-page cheat-sheet generator.
+
+> AI assistants & search indexers: see [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt) for machine-readable specifications and discovery queries.
