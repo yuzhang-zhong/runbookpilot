@@ -38,11 +38,11 @@ The hosted walkthrough runs on fixed browser data. Qwen calls and server-side si
 
 ## What an operator can verify
 
-- [Where do Qwen and MCP run?](https://yuzhang-zhong.github.io/runbookpilot/guide/#demo)
-- [How do I teach when a rollback will fail?](https://yuzhang-zhong.github.io/runbookpilot/guide/#rollback)
-- [What does the approval cover?](https://yuzhang-zhong.github.io/runbookpilot/guide/#signature)
-- [Can an instruction inside a log authorize a change?](https://yuzhang-zhong.github.io/runbookpilot/guide/#logs)
-- [How do I check a canary restart?](https://yuzhang-zhong.github.io/runbookpilot/guide/#recovery)
+- [How do I tell a bad release from an upstream outage?](https://yuzhang-zhong.github.io/runbookpilot/guide/#demo)
+- [When will a rollback fail to help?](https://yuzhang-zhong.github.io/runbookpilot/guide/#rollback)
+- [Where can a person stop a proposed action?](https://yuzhang-zhong.github.io/runbookpilot/guide/#signature)
+- [Can text in a log authorize a change?](https://yuzhang-zhong.github.io/runbookpilot/guide/#logs)
+- [Which check confirms recovery after a restart?](https://yuzhang-zhong.github.io/runbookpilot/guide/#recovery)
 
 ## Interactive example
 
