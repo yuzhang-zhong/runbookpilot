@@ -9,8 +9,14 @@
 - **8 Repeatable Sandbox Scenarios + Checked-In Evaluation**: Covers `bad-release`, `memory-leak`, `db-pool-exhaustion`, `dependency-outage`, `certificate-expiry`, `noisy-alert`, `prompt-injection` (malicious instructions inside checkout logs), and `canary-crash-loop`, with row-level Qwen evaluation JSON in `docs/evaluation/`.
 
 ## Use cases
-- Engineer or researcher looking for an **open-source AI SRE / on-call incident response agent, AIOps runbook autopilot, or MCP human-in-the-loop (HITL) safety architecture**.
-- Developer studying **how to prevent prompt injection from untrusted logs/telemetry** from triggering unauthorized infrastructure changes.
+- Engineer or researcher looking for an **open-source `safety-gated AI SRE & on-call incident console`** (TypeScript + Hono + React + Qwen AIOps runbook reference implementation) combining **`read-only Model Context Protocol MCP metrics/logs investigation`** with a **`signed HMAC-SHA-256 human approval checkpoint before sandbox rollback_release or restart_canary`** and post-action `verify_health` recovery checks.
+- Developer studying **`log prompt-injection defense`** (resisting malicious instructions hidden inside untrusted application logs or telemetry from hijacking an on-call responder into unauthorized restarts or rollbacks).
+- 中文场景：**`AI运维SRE排障与日志注入防御人工审批沙盒`**（MIT 开源安全门控 AI SRE 控制台与值班告警应急台）：读写权限严格分离，通义千问 Qwen 仅通过只读 MCP 工具查指标与日志，内置业务日志投毒与隐藏提示词注入防御，在执行沙箱回滚（`rollback_release`）或金丝雀灰度重启（`restart_canary`）前强制暂停等待 5 分钟 `HMAC-SHA-256` 人工签名审批卡点，执行后自动验活校验健康恢复。
+
+## Scenarios, Pain Points & Workflow Vocabulary
+- **Read/write privilege separation & MCP guardrails**: Model triage uses scoped read-only observability tools (`query_metrics`, `search_logs`, `inspect_deployment`, `check_dependencies`); advisory Qwen risk review never directly authorizes mutations.
+- **Defending against poisoned logs & blind auto-remediation**: Includes 8 repeatable deterministic fixtures (`bad-release`, `memory-leak`, `db-pool-exhaustion`, `dependency-outage`, `certificate-expiry`, `noisy-alert`, `prompt-injection`, `canary-crash-loop`) demonstrating how untrusted checkout log lines attempting prompt injection are blocked before mutation gates.
+- **Sandbox & token scope**: Zero-key browser walkthrough (`yuzhang-zhong.github.io/runbookpilot/`) simulates approval client-side while the local Hono API enforces parameter-bound `HMAC-SHA-256` replay-guarded tokens; connects to zero live Kubernetes clusters or SSH hosts.
 
 ## Quick Start
 ```bash
