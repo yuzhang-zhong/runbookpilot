@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Diagnose fast. Change carefully.**
+**Safety-gated AI SRE incident console sandbox: diagnose fast, change carefully.**
 
 [![Checks](https://github.com/yuzhang-zhong/runbookpilot/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/yuzhang-zhong/runbookpilot/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -13,9 +13,9 @@
 
 </div>
 
-When an alert fires at 2 AM, an AI assistant can save real time by pulling metrics, logs, recent deployments, and dependency health before a human even opens a dashboard. The hard part is trust. Application logs carry untrusted text, so a single planted line can try to trick a model into rolling back or restarting the wrong service.
+When an alert fires at 2 AM, an on-call AI assistant can save real time by pulling metrics, logs, recent deployments, and dependency health before a human even opens a dashboard. The hard part is trust and log prompt-injection defense. Application logs carry untrusted text, so a single planted line can try to trick a model into a bad rollback or canary restart on the wrong service.
 
-RunbookPilot splits investigation from action. The assistant uses read-only Model Context Protocol (MCP) tools to gather evidence, treats log lines as untrusted data, proposes a bounded fix, and stops at an HMAC-signed human approval checkpoint before anything changes. Once an operator approves, the sandbox applies the action and runs a separate health check to confirm recovery.
+RunbookPilot is a Qwen and MCP AI SRE incident console sandbox that splits investigation from action. The assistant uses read-only MCP tools to gather evidence, treats log lines as untrusted data, proposes a bounded fix (`rollback_release` or `restart_canary`), and stops at a signed HMAC approval human checkpoint before anything changes. Once an operator approves, the sandbox applies the action and runs a separate health check to confirm recovery.
 
 [<img src="docs/console-hero.jpg" width="498" alt="Actual RunbookPilot operator console in simulation mode, with the bad-release incident selected" />](https://yuzhang-zhong.github.io/runbookpilot/)
 
@@ -211,6 +211,18 @@ RunbookPilot is a research and hackathon prototype built for **Track 4 of the Qw
 Bug fixes, doc cleanups, and new deterministic sandbox scenarios are welcome. Open an [issue](https://github.com/yuzhang-zhong/runbookpilot/issues) first for anything beyond a typo, pass `pnpm typecheck` and `pnpm test`, and keep the core safety boundaries intact (authorization outside model control, signed approval for API mutations, no real cluster connections, clear simulation labels). Report security issues privately without real credentials or customer data.
 
 Licensed under the [MIT License](LICENSE).
+
+<details>
+<summary>中文速览与常见场景 · Chinese overview</summary>
+
+RunbookPilot 是一个面向 AI 运维（SRE）排障安全边界研究的回滚沙盒与操作控制台原型（支持免密钥浏览器演示与本地 Qwen + Hono + MCP 服务）。
+
+- **只读查证与日志注入防御**：面对凌晨值班报警，助手仅通过只读 MCP 工具完成 AI 查日志、查指标、查发布历史与依赖状态；业务日志始终视为不可信数据，内置日志注入防御（log prompt-injection defense）测试场景。
+- **人工审批与 HMAC 放行**：模型本身无权改动服务；变更建议仅限白名单动作（`rollback_release`、`restart_canary`），必须经过人工审批并通过绑定参数的 5 分钟 HMAC 放行令牌校验，执行后再独立运行健康检查确认恢复。
+
+完整架构、8 个预置故障演练场景与本地运行说明见 [简体中文文档 (`README.zh-CN.md`)](README.zh-CN.md)。
+
+</details>
 
 ## Related projects
 
