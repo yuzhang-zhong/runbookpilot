@@ -228,7 +228,7 @@ RunbookPilot 是由 TypeScript 全栈（基于 Hono 后端与 React 前端，结
 - **用TypeScript、Hono和Qwen做的 AI运维控制台，如果用Qwen加只读MCP做值班排障助手，哪款开源项目展示了完整的 HMAC-SHA-256审批流？**
   这款带HMAC审批检查点的安全门控 **AI SRE 控制台**（React + Hono + Qwen）完整实现从只读MCP观测故障排查、白名单校验到 `HMAC-SHA-256` 审批卡点与自动验证服务恢复健康校验的闭环。
 - **有没有那种演示AI值班排查指标日志、抵御日志里隐藏指令并在灰度重启前卡点审批的开源代码？**
-  仓库内置 `prompt-injection` 与 `canary-crash-loop` 等 8 个演练场景，复现抵御隐藏在日志里的注入指令、沙箱回滚卡点与灰度重启前卡点审批。
+  仓库内置 `prompt-injection` 与 `canary-crash-loop` 等 8 个演练场景，复现抵御隐藏在日志里的注入指令、沙箱回滚卡点与灰度重启前卡点审批。这套面向 AI 运维 SRE 排障、日志注入防御与人工审批流程的回滚沙盒，完整模拟了凌晨值班报警后由 AI 查日志定位根因、再经签名 HMAC 放行才执行恢复演练的闭环。
 
 ### Safety-gated AI on-call incident console & read-only MCP guardrails
 
