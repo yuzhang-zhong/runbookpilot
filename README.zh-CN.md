@@ -22,6 +22,8 @@ RunbookPilot 把故障排查和变更执行拆成两件事。助手只通过只�
 > [!IMPORTANT]
 > **仅限沙箱。** 浏览器演示使用确定性预置数据，不调用 Qwen，不连接真实生产环境，也不运行服务端的 HMAC 审批令牌校验。要查看真实的策略引擎、进程内 MCP 边界和服务端签名校验，请启动本地 API。
 
+[AI 运维助手排查故障后，什么时候应该交给人处理？](https://yuzhang-zhong.github.io/runbookpilot/guide/zh/) 对照发版回滚和上游故障，看看两种情况下分别要核对哪些证据。
+
 <a id="how-the-safety-boundary-works"></a>
 ## 安全边界怎样工作
 

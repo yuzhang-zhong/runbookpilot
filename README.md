@@ -22,6 +22,8 @@ RunbookPilot splits investigation from action. The assistant uses read-only Mode
 > [!IMPORTANT]
 > **Sandbox only.** The browser demo uses deterministic fixtures with no Qwen calls or live cluster connections, and skips server-side approval-token verification. Start the local API to inspect real policy checks, in-process MCP boundaries, and HMAC approval enforcement.
 
+[When should an AI on-call assistant hand an incident to a human?](https://yuzhang-zhong.github.io/runbookpilot/guide/) Compare the release rollback with an upstream outage that needs an operator.
+
 ## How the safety boundary works
 
 RunbookPilot keeps investigation and authorization separate at three points:
