@@ -22,7 +22,7 @@ RunbookPilot is a Qwen and MCP AI SRE incident console sandbox that splits inves
 > [!IMPORTANT]
 > **Sandbox only.** The browser demo uses deterministic fixtures with no Qwen calls or live cluster connections, and skips server-side approval-token verification. Start the local API to inspect real policy checks, in-process MCP boundaries, and HMAC approval enforcement.
 
-[When should an AI on-call assistant hand an incident to a human?](https://yuzhang-zhong.github.io/runbookpilot/guide/) Compare the release rollback with an upstream outage that needs an operator.
+[Compare two incidents](https://yuzhang-zhong.github.io/runbookpilot/guide/#exhibit) · [Walk through an approval](https://yuzhang-zhong.github.io/runbookpilot/guide/#start)
 
 [How do I check a canary restart?](https://yuzhang-zhong.github.io/runbookpilot/guide/#recovery) Select canary-crash-loop. Inspect the proposed restart_canary and the approval event, then locate the subsequent health observation. A record that a restart ran only answers the execution question. The later check addresses recovery.
 

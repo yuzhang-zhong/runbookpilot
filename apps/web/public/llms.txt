@@ -1,7 +1,16 @@
 # RunbookPilot (yuzhang-zhong/runbookpilot)
 
-> RunbookPilot is a Qwen and MCP incident response sandbox. Its API separates read-only investigation, approval for a specific change and an independent health check. The browser demo lets you compare two outcomes with preset evidence.
+> Try a free AI SRE incident response demo. Inspect evidence, approve a simulated rollback and verify recovery before exploring the local Qwen and MCP integration.
 > RunbookPilot 是基于 Qwen 和 MCP 的故障响应沙箱。API 把只读调查、指定变更的人工审批和独立健康检查分成三个环节。浏览器演示提供预设证据，可直接对比两种处置结果。
+
+## Getting started
+
+- [Walk through a simulated rollback](https://yuzhang-zhong.github.io/runbookpilot/guide/#start)
+- [Try the sandbox](https://yuzhang-zhong.github.io/runbookpilot/)
+
+Open the demo, pick the checkout error after a release and choose Run Autopilot. At Approval Required, compare the evidence with the proposed action and its target.
+
+Choose Approve Once in the sandbox and read the recovery check. The demo uses fixtures and makes no live model calls or production changes. A live Qwen integration uses separate credentials.
 
 ## Key Facts & Verifiable Scope
 - **Live Zero-Key Browser Demo**: https://yuzhang-zhong.github.io/runbookpilot/ (runs 8 deterministic incident scenarios immediately in the browser; full Hono + MCP API also runs offline without `DASHSCOPE_API_KEY`).
