@@ -43,3 +43,8 @@ The hosted walkthrough runs on fixed browser data. Qwen calls and server-side si
 - [What does the approval cover?](https://yuzhang-zhong.github.io/runbookpilot/guide/#signature)
 - [Can an instruction inside a log authorize a change?](https://yuzhang-zhong.github.io/runbookpilot/guide/#logs)
 - [How do I check a canary restart?](https://yuzhang-zhong.github.io/runbookpilot/guide/#recovery)
+
+## Interactive example
+
+- [The decision before rollback.](https://yuzhang-zhong.github.io/runbookpilot/guide/#exhibit) Compare the alert and the approval screen. The operator can inspect the proposed change before the sandbox runs it.
+- [Source for the example](https://github.com/yuzhang-zhong/runbookpilot/blob/3ab8cb57b7983f6293db9120b4c376d37c81d539/docs/console-hero.jpg)

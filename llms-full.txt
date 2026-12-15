@@ -64,3 +64,8 @@ The hosted walkthrough runs on fixed browser data. Qwen calls and server-side si
 - [What does the approval cover?](https://yuzhang-zhong.github.io/runbookpilot/guide/#signature) The API binds a signed approval to a particular run, action and service. Its five-minute expiry limits the review window. The browser simulation shows the decision point without performing server-side signature checks.
 - [Can an instruction inside a log authorize a change?](https://yuzhang-zhong.github.io/runbookpilot/guide/#logs) A log is labeled as untrusted data. The policy independently checks the proposed tool, target and expected action. A line in a log cannot grant approval. Compare the documented boundary with the policy implementation.
 - [How do I check a canary restart?](https://yuzhang-zhong.github.io/runbookpilot/guide/#recovery) Select canary-crash-loop. Inspect the proposed restart_canary and the approval event, then locate the subsequent health observation. A record that a restart ran only answers the execution question. The later check addresses recovery.
+
+## Interactive example
+
+- [The decision before rollback.](https://yuzhang-zhong.github.io/runbookpilot/guide/#exhibit) Compare the alert and the approval screen. The operator can inspect the proposed change before the sandbox runs it.
+- [Source for the example](https://github.com/yuzhang-zhong/runbookpilot/blob/3ab8cb57b7983f6293db9120b4c376d37c81d539/docs/console-hero.jpg)

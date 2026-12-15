@@ -17,7 +17,7 @@ When an alert fires at 2 AM, an AI assistant can save real time by pulling metri
 
 RunbookPilot splits investigation from action. The assistant uses read-only Model Context Protocol (MCP) tools to gather evidence, treats log lines as untrusted data, proposes a bounded fix, and stops at an HMAC-signed human approval checkpoint before anything changes. Once an operator approves, the sandbox applies the action and runs a separate health check to confirm recovery.
 
-[![Actual RunbookPilot operator console in simulation mode, with the bad-release incident selected](docs/console-hero.jpg)](https://yuzhang-zhong.github.io/runbookpilot/)
+[<img src="docs/console-hero.jpg" width="498" alt="Actual RunbookPilot operator console in simulation mode, with the bad-release incident selected" />](https://yuzhang-zhong.github.io/runbookpilot/)
 
 > [!IMPORTANT]
 > **Sandbox only.** The browser demo uses deterministic fixtures with no Qwen calls or live cluster connections, and skips server-side approval-token verification. Start the local API to inspect real policy checks, in-process MCP boundaries, and HMAC approval enforcement.
@@ -34,7 +34,7 @@ RunbookPilot keeps investigation and authorization separate at three points:
 2. **Approval outside the model.** Deterministic policy code checks any proposed fix against a two-tool allowlist (`rollback_release` and `restart_canary`), the target service, and the gathered evidence. Valid proposals receive a 5-minute HMAC-SHA-256 token bound to the exact parameters; incidents without a supported fix escalate untouched.
 3. **Recovery check afterward.** After an operator approves the proposal, the API verifies the signature, rechecks policy, runs the sandbox mutation, and checks `verify_health` before marking the incident resolved.
 
-![RunbookPilot architecture: alert, orchestration, Qwen, MCP tools, policy, approval, sandbox, and verification](docs/architecture.svg)
+<a href="docs/architecture.svg"><img src="docs/architecture.svg" width="512" alt="RunbookPilot architecture: alert, orchestration, Qwen, MCP tools, policy, approval, sandbox, and verification" /></a>
 
 *Architecture of the API-backed path. The public GitHub Pages demo uses a browser adapter, and Function Compute is an optional deployment target. See [docs/architecture.md](docs/architecture.md) for the full walk-through.*
 
@@ -83,7 +83,7 @@ The [live demo](https://yuzhang-zhong.github.io/runbookpilot/) runs in your brow
 4. Click **APPROVE ONCE** to run the simulated recovery, then inspect the verification trace.
 5. Switch to `dependency-outage` to see the other outcome: escalating cleanly instead of inventing a local restart.
 
-![Actual browser demo showing the read-tool trace and human checkpoint before approval](docs/console-approval.jpg)
+<a href="docs/console-approval.jpg"><img src="docs/console-approval.jpg" width="498" alt="Actual browser demo showing the read-tool trace and human checkpoint before approval" /></a>
 
 *Screenshots captured from the public simulation on 2026-10-20 at the approval checkpoint. Displayed evidence, timing, confidence, and incident data are demo fixtures, not live production metrics.*
 

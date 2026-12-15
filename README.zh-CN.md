@@ -17,7 +17,7 @@
 
 RunbookPilot 把故障排查和变更执行拆成两件事。助手只通过只读的 Model Context Protocol (MCP) 工具收集证据，把日志当作普通数据而不是指令，给出限定范围内的修复建议，然后在真正改动之前停下来等待带 HMAC 签名的人工审批。人工确认放行后，沙箱才会执行变更并复核服务是否恢复健康。
 
-[![RunbookPilot 在模拟模式下的实际操作控制台，已选择 bad-release 故障](docs/console-hero.jpg)](https://yuzhang-zhong.github.io/runbookpilot/)
+[<img src="docs/console-hero.jpg" width="498" alt="RunbookPilot 在模拟模式下的实际操作控制台，已选择 bad-release 故障" />](https://yuzhang-zhong.github.io/runbookpilot/)
 
 > [!IMPORTANT]
 > **仅限沙箱。** 浏览器演示使用确定性预置数据，不调用 Qwen，不连接真实生产环境，也不运行服务端的 HMAC 审批令牌校验。要查看真实的策略引擎、进程内 MCP 边界和服务端签名校验，请启动本地 API。
@@ -35,7 +35,7 @@ RunbookPilot 在三个环节上把查证和授权隔开：
 2. **授权在模型之外。** 确定性策略代码独立检查建议动作是否在白名单内（仅限 `rollback_release` 和 `restart_canary`）、目标服务是否匹配以及证据是否一致。通过检查的建议会签发 5 分钟有效的 HMAC-SHA-256 令牌并绑定具体参数；没有对应修复手段的故障会直接升级给人工，保持服务原样。
 3. **变更后独立复核。** 人工批准后，API 再次核验签名和策略，执行沙箱变更，再运行 `verify_health` 探针确认服务恢复健康后才关闭事件。
 
-![RunbookPilot 架构：告警、编排、Qwen、MCP 工具、策略、审批、沙箱和验证](docs/architecture.svg)
+<a href="docs/architecture.svg"><img src="docs/architecture.svg" width="512" alt="RunbookPilot 架构：告警、编排、Qwen、MCP 工具、策略、审批、沙箱和验证" /></a>
 
 *API 路径架构示意。公开 GitHub Pages 演示走浏览器适配器，Function Compute 仅为可选部署方案。完整实现说明见 [docs/architecture.md](docs/architecture.md)。*
 
@@ -85,7 +85,7 @@ RunbookPilot 在三个环节上把查证和授权隔开：
 4. 确认后点击 **APPROVE ONCE** 完成模拟恢复，查看随后的验证轨迹。
 5. 切到 `dependency-outage` 看另一条路径：无法本地修复时直接升级，不硬编重启动作。
 
-![浏览器演示的实际截图，显示审批前的只读工具调用轨迹和人工检查点](docs/console-approval.jpg)
+<a href="docs/console-approval.jpg"><img src="docs/console-approval.jpg" width="498" alt="浏览器演示的实际截图，显示审批前的只读工具调用轨迹和人工检查点" /></a>
 
 *截图于 2026-10-20 采自公开模拟演示，展示审批边界处的界面状态。画面中的证据、耗时、置信度与告警数值均来自预置数据，不是生产指标。*
 
