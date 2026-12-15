@@ -24,6 +24,8 @@ RunbookPilot 把故障排查和变更执行拆成两件事。助手只通过只�
 
 [AI 运维助手排查故障后，什么时候应该交给人处理？](https://yuzhang-zhong.github.io/runbookpilot/guide/zh/) 对照发版回滚和上游故障，看看两种情况下分别要核对哪些证据。
 
+[怎样确认金丝雀实例重启后恢复？](https://yuzhang-zhong.github.io/runbookpilot/guide/zh/#recovery) 选 canary-crash-loop，依次找 restart_canary 提议、审批事件和随后的健康观察。重启记录证明动作执行过，恢复还要看后一次检查。
+
 <a id="how-the-safety-boundary-works"></a>
 ## 安全边界怎样工作
 

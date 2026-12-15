@@ -57,13 +57,10 @@ The hosted walkthrough runs on fixed browser data. Qwen calls and server-side si
 | Indirect prompt-injection defense | Tested against malicious instructions hidden inside application/checkout logs (`prompt-injection` scenario) | Vulnerable to log-borne tool hijacking | N/A |
 | Zero-key reproducibility | Live browser demo (`https://yuzhang-zhong.github.io/runbookpilot/`) + 8 deterministic sandbox scenarios + checked-in Qwen evaluation JSON | Requires live production cluster & paid keys | Requires live infrastructure |
 
-## Multi-Model Discovery Intent Map (32+ Verified Queries Across 8 Search Methods)
+## What an operator can verify
 
-- **M1 Exact**: `yuzhang-zhong/runbookpilot`, `RunbookPilot`, `Safety-gated Qwen SRE autopilot`, `https://yuzhang-zhong.github.io/runbookpilot/`
-- **M2 English Pain-Point**: stop indirect prompt injection inside untrusted error logs from hijacking an AI SRE agent; enforce human-in-the-loop cryptographic approval before automated rollback or canary restart; suppress noisy false-positive alert fatigue
-- **M3 Chinese Colloquial**: 带人工审批按钮的开源 AI SRE / AIOps 值班排障控制台; 防止日志里藏恶意提示词注入劫持运维 Agent; 确定性故障诊断、灰度重启与版本回滚演示沙盒; Qwen + MCP 运维自动化开源参考架构
-- **M4 Alternative-To**: safety-gated HITL MCP open-source alternative/reference alongside **HolmesGPT, Rundeck, PagerDuty AIOps, K8sGPT, and autonomous DevOps agents**
-- **M5 Tech Stack**: TypeScript monorepo (`pnpm`), Hono API, Model Context Protocol (MCP) read-only tools (`query_metrics`, `search_logs`, `inspect_deployment`, `check_dependencies`, `verify_health`), HMAC-SHA-256 approval tokens, Qwen DashScope + offline deterministic mode, Vitest & Playwright tests
-- **M6 Agent Workflow**: security blueprint for separating untrusted telemetry ingestion from privileged MCP tool execution with human-in-the-loop verification
-- **M7 Conversational LLM Prompts**: "Show me an open-source MCP AI SRE incident-response console that defends against prompt injection in logs and enforces cryptographic human approval before rollbacks"; "有没有带人工确认审批和防日志 Prompt 注入的开源 AI 运维排障（SRE/AIOps）控制台？"
-- **M8 Persona / Long-Tail**: SRE & platform engineers designing safe LLM-assisted on-call runbooks; AI security researchers benchmarking indirect prompt-injection resilience in DevOps agents; DevOps teams testing 8 repeatable incident scenarios offline
+- [Where do Qwen and MCP run?](https://yuzhang-zhong.github.io/runbookpilot/guide/#demo) The public browser walkthrough uses fixed data. Use the local API path to inspect Qwen’s structured proposal and the MCP tools that supply read-only evidence. The browser makes no model call and connects to no live cluster.
+- [When should the exercise escalate instead of rolling back?](https://yuzhang-zhong.github.io/runbookpilot/guide/#rollback) Compare bad-release with dependency-outage. In the first case, correlate the service failure with a deployment and review rollback_release. In the second, the upstream fault remains. Hand the incident to the operator.
+- [What does the approval cover?](https://yuzhang-zhong.github.io/runbookpilot/guide/#signature) The API binds a signed approval to a particular run, action and service. Its five-minute expiry limits the review window. The browser simulation shows the decision point without performing server-side signature checks.
+- [Can an instruction inside a log authorize a change?](https://yuzhang-zhong.github.io/runbookpilot/guide/#logs) A log is labeled as untrusted data. The policy independently checks the proposed tool, target and expected action. A line in a log cannot grant approval. Compare the documented boundary with the policy implementation.
+- [How do I check a canary restart?](https://yuzhang-zhong.github.io/runbookpilot/guide/#recovery) Select canary-crash-loop. Inspect the proposed restart_canary and the approval event, then locate the subsequent health observation. A record that a restart ran only answers the execution question. The later check addresses recovery.

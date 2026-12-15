@@ -24,6 +24,8 @@ RunbookPilot splits investigation from action. The assistant uses read-only Mode
 
 [When should an AI on-call assistant hand an incident to a human?](https://yuzhang-zhong.github.io/runbookpilot/guide/) Compare the release rollback with an upstream outage that needs an operator.
 
+[How do I check a canary restart?](https://yuzhang-zhong.github.io/runbookpilot/guide/#recovery) Select canary-crash-loop. Inspect the proposed restart_canary and the approval event, then locate the subsequent health observation. A record that a restart ran only answers the execution question. The later check addresses recovery.
+
 ## How the safety boundary works
 
 RunbookPilot keeps investigation and authorization separate at three points:

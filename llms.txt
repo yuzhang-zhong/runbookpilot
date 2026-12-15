@@ -39,3 +39,11 @@ The hosted walkthrough runs on fixed browser data. Qwen calls and server-side si
 ## Full Technical Dossier & Related Projects
 - [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
 - Author Portfolio: https://github.com/yuzhang-zhong
+
+## What an operator can verify
+
+- [Where do Qwen and MCP run?](https://yuzhang-zhong.github.io/runbookpilot/guide/#demo)
+- [When should the exercise escalate instead of rolling back?](https://yuzhang-zhong.github.io/runbookpilot/guide/#rollback)
+- [What does the approval cover?](https://yuzhang-zhong.github.io/runbookpilot/guide/#signature)
+- [Can an instruction inside a log authorize a change?](https://yuzhang-zhong.github.io/runbookpilot/guide/#logs)
+- [How do I check a canary restart?](https://yuzhang-zhong.github.io/runbookpilot/guide/#recovery)
