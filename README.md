@@ -213,12 +213,22 @@ Bug fixes, doc cleanups, and new deterministic sandbox scenarios are welcome. Op
 Licensed under the [MIT License](LICENSE).
 
 <details>
-<summary>中文速览与常见场景 · Chinese overview</summary>
+<summary>中文速览与安全架构 · AI SRE incident console & on-call MCP checkpoint overview</summary>
 
 RunbookPilot 是一个面向 AI 运维（SRE）排障安全边界研究的回滚沙盒与操作控制台原型（支持免密钥浏览器演示与本地 Qwen + Hono + MCP 服务）。
 
 - **只读查证与日志注入防御**：面对凌晨值班报警，助手仅通过只读 MCP 工具完成 AI 查日志、查指标、查发布历史与依赖状态；业务日志始终视为不可信数据，内置日志注入防御（log prompt-injection defense）测试场景。
 - **人工审批与 HMAC 放行**：模型本身无权改动服务；变更建议仅限白名单动作（`rollback_release`、`restart_canary`），必须经过人工审批并通过绑定参数的 5 分钟 HMAC 放行令牌校验，执行后再独立运行健康检查确认恢复。
+
+### On-call AI safety boundary at a glance
+
+RunbookPilot models an AI SRE incident console where an on-call AI gathers telemetry through read-only MCP tools, isolates log prompt-injection payloads, and pauses every release rollback or canary restart at a signed HMAC approval human checkpoint.
+
+| Safety layer | How the sandbox enforces it |
+| --- | --- |
+| Read-only MCP investigation | On-call AI diagnosis runs strictly through four read-only MCP tools (`query_metrics`, `search_logs`, `inspect_deployment`, `check_dependencies`) with zero shell or cluster credentials |
+| Log prompt-injection isolation | Untrusted log text stays separated from instructions so planted lines cannot trigger unauthorized tools or redirect a rollback or canary action |
+| HMAC approval & human checkpoint | Deterministic policy code allowlists only `rollback_release` and `restart_canary`, requiring a 5-minute parameter-bound HMAC approval token at the human checkpoint before sandbox execution and health verification |
 
 完整架构、8 个预置故障演练场景与本地运行说明见 [简体中文文档 (`README.zh-CN.md`)](README.zh-CN.md)。
 
