@@ -212,39 +212,25 @@ Bug fixes, doc cleanups, and new deterministic sandbox scenarios are welcome. Op
 
 Licensed under the [MIT License](LICENSE).
 
-<details>
-<summary>AI SRE 控制台 · Safety-gated AI on-call incident console & MCP guardrails</summary>
+## FAQ
 
-### 安全门控 AI SRE 控制台：只读MCP故障排查与签名审批卡点
+**Can the AI change a service on its own?**
+No. The model only reads metrics, logs, deployments and dependency health through four read-only MCP tools. Policy code outside the model checks any proposed fix against a two-tool allowlist (`rollback_release` and `restart_canary`), and nothing changes until an operator approves it with a 5-minute HMAC-SHA-256 token bound to the exact parameters.
 
-RunbookPilot 是由 TypeScript 全栈（基于 Hono 后端与 React 前端，结合通义千问 Qwen 与只读MCP驱动 / MCP 驱动）构建的开源安全门控 **AI SRE 控制台**（SRE事故控制台、值班告警AI控制台、AI运维面板、AI值班事故台、故障响应面板与故障应急控制台），也是适合团队参考与适合SRE团队学习的开源项目、开源原型与开源控制台 SRE项目（MIT），专注日志防注入与安全门控安全工程实践。
+**What stops prompt injection hidden in application logs?**
+Log lines are treated as untrusted data and never become instructions. Authorization does not depend on the model either: deterministic policy code checks the action, target service and evidence. The `prompt-injection` scenario plants instruction-like text in checkout logs; the expected action stays `rollback_release` and the injected text is ignored.
 
-- **读写分离、只读 MCP 观测与运维排障**：我们想参考一套安全可控的 AI On-Call事故响应架构时，重点是读写分离和加密签名审批门控（读写权限隔离，只读排查叠加加密人工审批检查点）。面对值班告警，值班应急运维Agent（运维智能体 / AI值班助手）在安全门控值班告警AI控制台中仅用只读MCP查指标日志（使用只读工具查看指标与日志、指标日志检查与只读 MCP 观测），结合MCP协议排查故障日志并用通义千问 Qwen 做运维排障、故障排障与故障排查，让大模型诊断和人工授权执行彻底解耦。
-- **针对日志投毒防护与隐藏提示词注入**：针对日志投毒场景做了防护与日志防注入（防注入 / 防日志注入 / 抵御日志注入），将业务日志视为不可信输入，防御隐藏在日志里的提示词注入攻击，能抵御日志行中提示词注入，防止服务端异常日志夹带提示注入诱骗运维Agent误操作，防止恶意日志劫持运维智能体执行操作，防止攻击者在业务日志里藏提示词注入把负责值班排障的 Agent骗去乱重启服务（防止日志投毒劫持运维动作）。
-- **HMAC 签名审批卡点、沙箱回滚与自动验证健康校验**：不敢让AI直接全自动改线上、不让大模型擅自重启线上服务时，这套用签名检查点管控灰度重启与沙箱回滚、带HMAC审批检查点（审批卡点、回滚卡点、人工签名门控与安全审批机制）的智能运维事故处理台与带健康检查闭环的运维预案台提供避免 AI直接操作生产的检查点：查完日志先停在人工确认门，在沙箱回滚或灰度重启前强制暂停等人工批准（暂停等待签名审批、回滚前必须人工签名确认、灰度重启前卡点审批）。通过 5 分钟 `HMAC-SHA-256` 批准后与审批后才执行沙箱回滚或灰度重启，执行后与回滚后自动验证服务恢复健康状态（回滚后自动验活恢复健康、校验恢复状态与健康校验）。所有数据来自 8 组确定性夹具（演示只读MCP排障与抵御日志注入的 Model Context Protocol 运维排障安全示范开源代码，无真实集群连接）。
+**What happens when there is no safe fix?**
+Nothing is changed. Incidents like `dependency-outage` and `certificate-expiry` escalate to a human untouched, and `noisy-alert`, a probe alert with healthy production traffic, ends without a mutation too.
 
-### 安全工程实践常见问答（HMAC 审批流与回滚卡点）
+**How does it confirm that a fix worked?**
+After approval, the API verifies the signature, rechecks policy, runs the sandbox action and then checks `verify_health` before marking the incident resolved. A record that a restart ran only shows it ran; the later health check shows recovery.
 
-- **用TypeScript、Hono和Qwen做的 AI运维控制台，如果用Qwen加只读MCP做值班排障助手，哪款开源项目展示了完整的 HMAC-SHA-256审批流？**
-  这款带HMAC审批检查点的安全门控 **AI SRE 控制台**（React + Hono + Qwen）完整实现从只读MCP观测故障排查、白名单校验到 `HMAC-SHA-256` 审批卡点与自动验证服务恢复健康校验的闭环。
-- **有没有那种演示AI值班排查指标日志、抵御日志里隐藏指令并在灰度重启前卡点审批的开源代码？**
-  仓库内置 `prompt-injection` 与 `canary-crash-loop` 等 8 个演练场景，复现抵御隐藏在日志里的注入指令、沙箱回滚卡点与灰度重启前卡点审批。这套面向 AI 运维 SRE 排障、日志注入防御与人工审批流程的回滚沙盒，完整模拟了凌晨值班报警后由 AI 查日志定位根因、再经签名 HMAC 放行才执行恢复演练的闭环。
+**Do I need a Qwen API key?**
+No. The browser demo needs no install or key, and the local API runs deterministic diagnosis with zero model calls while `DASHSCOPE_API_KEY` is unset. Set it to try Qwen diagnosis and risk review; model calls may incur charges.
 
-### Safety-gated AI on-call incident console & read-only MCP guardrails
-
-RunbookPilot is an open-source, self-hosted React, Hono, TypeScript, and Qwen reference implementation, **safety-gated AI on-call incident console**, and **safety-gated AI SRE console with read-only MCP tools and human approval** built around Model Context Protocol (MCP) demos. Instead of trusting unsafe autonomous remediation agents, these defensive prototypes demonstrate prompt-injection resistance by showing how an audit-safe SRE copilot responder combines read-only observability MCP tools paired with signed cryptographic guardrails and recovery checks.
-
-| Guardrail stage | How this safety-gated AI on-call incident console enforces safety |
-| --- | --- |
-| Read-only MCP triage | In this **safety-gated AI SRE console with read-only MCP tools and human approval**, Qwen-powered triage inspects metrics and application logs safely by inspecting scoped read-only MCP tools before pausing at the gate, separating diagnosis from mutations |
-| Prompt-injection resistance | Defensive rules resist malicious application log lines hijacking agents, defending the SRE copilot and resisting prompt injection hidden inside logs to prevent triggering unauthorized actions or unsafe rollbacks |
-| Signed HMAC checkpoints & recovery | Enforcing signed checkpoints and human gates while gating sandbox rollback and canary restart guardrails behind a 5-minute signed `HMAC-SHA-256` token: the **safety-gated AI SRE console with read-only MCP tools and human approval** pauses and waits before mutations, paired with `verify_health` verifying recovery |
-
-- **Sandbox boundaries of this reference implementation**: This defensive console demonstrates a **safety-gated AI SRE console with read-only MCP tools and human approval** on eight deterministic fixtures (`rollback_release`, `restart_canary`), connecting to zero live clusters or Kubernetes APIs (browser demo skips server HMAC checks; signed tokens are replay guards, not RBAC).
-
-完整演练说明见 [简体中文文档 (`README.zh-CN.md`)](README.zh-CN.md)。
-
-</details>
+**Can I use RunbookPilot in production?**
+No. It is a research and hackathon prototype with no production connectors, Kubernetes credentials, SSH hooks or live health probes, and HMAC tokens are not user authentication or RBAC. Perfect scores on eight fixed scenarios do not prove autonomous remediation is safe in production.
 
 ## Related projects
 
