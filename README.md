@@ -215,7 +215,7 @@ Licensed under the [MIT License](LICENSE).
 ## FAQ
 
 **Can the AI change a service on its own?**
-No. The model only reads metrics, logs, deployments and dependency health through four read-only MCP tools. Policy code outside the model checks any proposed fix against a two-tool allowlist (`rollback_release` and `restart_canary`), and nothing changes until an operator approves it with a 5-minute HMAC-SHA-256 token bound to the exact parameters.
+No. The model only reads metrics, logs, deployments and dependency health through four read-only MCP tools. Policy code outside the model checks any proposed fix against a two-tool allowlist (`rollback_release` and `restart_canary`), and nothing changes until an operator approves it. In the local API, that approval is a 5-minute HMAC-SHA-256 token bound to the exact parameters, and the server verifies it before the sandbox action runs. The GitHub Pages demo has no server: it uses a plain `demo-approval:...` token with no signature check, and the fix and recovery it shows are simulated.
 
 **What stops prompt injection hidden in application logs?**
 Log lines are treated as untrusted data and never become instructions. Authorization does not depend on the model either: deterministic policy code checks the action, target service and evidence. The `prompt-injection` scenario plants instruction-like text in checkout logs; the expected action stays `rollback_release` and the injected text is ignored.
